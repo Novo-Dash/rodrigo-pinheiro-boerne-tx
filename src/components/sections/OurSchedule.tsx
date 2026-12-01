@@ -142,14 +142,18 @@ function SessionCard({
 
   const skin = 'block w-full border-2 border-black bg-white px-2.5 py-2 text-left'
 
-  if (!trialOpen) return <div className={skin}>{body}</div>
+  // Clarity (nov): a grade é muito tocada; toda aula abre o formulário. A sombra ocre segue
+  // marcando só as que têm vaga de trial aberta.
+  const accent = trialOpen
+    ? 'shadow-[4px_4px_0_0_var(--color-accent)] hover:shadow-[6px_6px_0_0_var(--color-accent)]'
+    : 'hover:shadow-[4px_4px_0_0_var(--color-accent)]'
 
   return (
     <button
       type="button"
       onClick={() => onBookClick(TRACK_TAG[session.track])}
       aria-label={`Book a free trial: ${session.title}${detail ? `, ${detail}` : ''}, ${DAY_LABELS[session.day].long} ${range}`}
-      className={`${skin} cursor-pointer shadow-[4px_4px_0_0_var(--color-accent)] transition-[transform,box-shadow] duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_var(--color-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0`}
+      className={`${skin} ${accent} cursor-pointer transition-[transform,box-shadow] duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0`}
     >
       {body}
     </button>

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { gsap } from 'gsap'
 import { MagneticButton } from '@/components/ui/MagneticButton'
 import { cn } from '@/lib/utils'
 
@@ -29,12 +28,7 @@ export function Navbar({ onBookClick }: NavbarProps) {
         document.documentElement.scrollHeight - window.innerHeight,
         1
       )
-      gsap.to(bar, {
-        scaleX:    Math.min(progress, 1),
-        duration:  0.15,
-        ease:      'none',
-        overwrite: 'auto',
-      })
+      bar.style.transform = `scaleX(${Math.min(progress, 1)})`
     }
 
     onScroll()
@@ -52,7 +46,13 @@ export function Navbar({ onBookClick }: NavbarProps) {
       <div className="mx-auto flex h-16 md:h-20 max-w-[1320px] items-center justify-between px-6">
 
         {/* Logo */}
-        <a href="#main-content" className="flex items-center gap-2.5">
+        {/* Clarity (nov): o logo é muito tocado, então ele abre o formulário como os CTAs */}
+        <button
+          type="button"
+          onClick={onBookClick}
+          aria-label="Book Free Trial"
+          className="flex items-center gap-2.5 cursor-pointer"
+        >
           <img
             src="/logo-crest.webp"
             alt="Relentless BJJ Squad"
@@ -69,7 +69,7 @@ export function Navbar({ onBookClick }: NavbarProps) {
           >
             Relentless BJJ Squad
           </span>
-        </a>
+        </button>
 
         {/* Desktop nav links */}
         <nav className="hidden md:flex items-center gap-8" aria-label="Primary">
@@ -128,6 +128,13 @@ export function Navbar({ onBookClick }: NavbarProps) {
             className="mx-auto max-w-[1320px] px-6 py-6 flex flex-col gap-4"
             aria-label="Mobile navigation"
           >
+            <button
+              type="button"
+              onClick={() => { setMobileOpen(false); onBookClick() }}
+              className="mb-2 w-full inline-flex min-h-[52px] items-center justify-center rounded-none bg-[var(--color-accent)] px-8 text-sm font-bold uppercase tracking-wide text-white shadow-[0_8px_30px_rgba(var(--accent-rgb),0.35)] hover:bg-[var(--color-accent-hover)] transition-all duration-200"
+            >
+              Book Free Trial
+            </button>
             {NAV.map(item => (
               <a
                 key={item.href}
@@ -140,13 +147,6 @@ export function Navbar({ onBookClick }: NavbarProps) {
               </a>
             ))}
 
-            <button
-              type="button"
-              onClick={() => { setMobileOpen(false); onBookClick() }}
-              className="mt-2 w-full inline-flex min-h-[52px] items-center justify-center rounded-none bg-[var(--color-accent)] px-8 text-sm font-bold uppercase tracking-wide text-white shadow-[0_8px_30px_rgba(var(--accent-rgb),0.35)] hover:bg-[var(--color-accent-hover)] transition-all duration-200"
-            >
-              Book Free Trial
-            </button>
           </nav>
         </div>
       )}

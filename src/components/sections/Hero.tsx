@@ -8,40 +8,29 @@ interface HeroProps {
 }
 
 export function Hero({ onBookClick, className }: HeroProps) {
-  const logoRef     = useRef<HTMLImageElement>(null)
-  const headingRef  = useRef<HTMLHeadingElement>(null)
-  const subtitleRef = useRef<HTMLParagraphElement>(null)
-  const ctaRef      = useRef<HTMLDivElement>(null)
-  const imageRef    = useRef<HTMLDivElement>(null)
-  const ctxRef      = useRef<{ revert: () => void } | null>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
 
+  // Desempenho (01/12): o topo nasce visível (sem a entrada em GSAP que segurava o LCP em opacity 0)
+  // e o vídeo de fundo só baixa depois do load, com o hero na tela, fora de reduced-motion e economia de dados.
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      // The inline opacity:0 waits for the timeline; without motion, show everything now.
-      for (const r of [logoRef, headingRef, subtitleRef, ctaRef]) r.current?.style.setProperty('opacity', '1')
-      return
-    }
-    let cancelled = false
-
-    async function animate() {
-      const { gsap } = await import('gsap')
-      if (cancelled) return
-      ctxRef.current?.revert()
-      ctxRef.current = gsap.context(() => {
-        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-        tl.fromTo(logoRef.current,     { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.8 }, 0.1)
-          .fromTo(headingRef.current,  { autoAlpha: 0, y: 32 }, { autoAlpha: 1, y: 0, duration: 0.9 }, 0.2)
-          .fromTo(subtitleRef.current, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.8 }, 0.35)
-          .fromTo(ctaRef.current,      { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.7 }, 0.48)
-          .fromTo(imageRef.current,    { autoAlpha: 0, scale: 1.03 }, { autoAlpha: 1, scale: 1, duration: 1.1 }, 0.1)
+    const video = videoRef.current
+    if (!video) return
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+    if (saveData || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let io: IntersectionObserver | undefined
+    const start = () => {
+      io = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return video.pause()
+        if (!video.src) video.src = '/hero-bg.mp4'
+        video.play().catch(() => {})
       })
+      io.observe(video)
     }
-
-    animate()
+    if (document.readyState === 'complete') start()
+    else window.addEventListener('load', start, { once: true })
     return () => {
-      cancelled = true
-      ctxRef.current?.revert()
-      ctxRef.current = null
+      window.removeEventListener('load', start)
+      io?.disconnect()
     }
   }, [])
 
@@ -57,14 +46,14 @@ export function Hero({ onBookClick, className }: HeroProps) {
       {/* Background video */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <video
-          autoPlay
+          ref={videoRef}
           muted
           loop
           playsInline
+          preload="none"
+          poster="/hero-poster.webp"
           className="absolute inset-0 h-full w-full object-cover"
-        >
-          <source src="/hero-bg.mp4" type="video/mp4" />
-        </video>
+        />
       </div>
 
       {/* Dark overlay */}
@@ -91,20 +80,17 @@ export function Hero({ onBookClick, className }: HeroProps) {
           <BfHeroTip />
 
           <img
-            ref={logoRef}
             src="/logo.webp"
             alt="Relentless BJJ Squad"
             className="h-24 md:h-32 w-auto"
             width={534}
             height={561}
             fetchPriority="high"
-            style={{ opacity: 0 }}
           />
 
           <h1
-            ref={headingRef}
             className="text-fluid-hero uppercase text-white"
-            style={{ fontFamily: 'var(--font-display)', fontWeight: 700, opacity: 0 }}
+            style={{ fontFamily: 'var(--font-display)', fontWeight: 700 }}
           >
             Start Jiu-Jitsu with<br />
             <span style={{ color: 'rgba(var(--accent-rgb), 0.95)' }}>
@@ -114,14 +100,12 @@ export function Hero({ onBookClick, className }: HeroProps) {
           </h1>
 
           <p
-            ref={subtitleRef}
             className="text-fluid-body text-white/75 max-w-2xl"
-            style={{ opacity: 0 }}
           >
             Led by World Champion coaches, Relentless BJJ Squad has created a welcoming space for all ages and fitness levels where everyone can start with confidence. Improvement on and off the mats is seen within weeks.
           </p>
 
-          <div ref={ctaRef} className="flex flex-wrap justify-center gap-3" style={{ opacity: 0 }}>
+          <div id="hero-cta" className="flex flex-wrap justify-center gap-3">
             <button type="button" onClick={onBookClick} className="hero-cta">
               <span className="hero-cta__layer hero-cta__layer--back" aria-hidden="true" />
               <span className="hero-cta__layer hero-cta__layer--mid" aria-hidden="true" />

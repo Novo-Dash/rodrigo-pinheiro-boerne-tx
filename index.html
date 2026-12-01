@@ -32,10 +32,13 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- fora do caminho crítico: o texto aparece na fonte do sistema e troca quando a DM Sans chega -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
 
     <!-- Preloads -->
-    <link rel="preload" as="image" href="/hero.webp" fetchpriority="high" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/Anton-Regular.woff2" crossorigin />
+    <link rel="preload" as="image" href="/hero-poster.webp" fetchpriority="high" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -46,17 +49,25 @@
     <script>window.__ND={"pixel":"1616564495915462","ga4":"G-3V2H57B80L","ads":"AW-16869042105","clarity":"ymwcqv3q1t"}</script>
     <script>
       (function (n) {
+        // Desempenho (01/12): fbq/gtag e o PageView entram na fila na hora; só a CARGA
+        // do fbevents.js e do gtag.js espera o load + ocioso (no máximo 3 s). Clarity segue imediato.
+        function later(fn) {
+          var go = function () { 'requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 3000 }) : setTimeout(fn, 1); };
+          document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
+        }
         if (n.pixel) {
-          !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+          !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];later(function(){t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)})}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
           fbq('init', n.pixel);
           fbq('track', 'PageView');
         }
         var loader = n.ads || n.ga4;
         if (loader) {
-          var s = document.createElement('script');
-          s.async = true;
-          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + loader;
-          document.head.appendChild(s);
+          later(function () {
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + loader;
+            document.head.appendChild(s);
+          });
           window.dataLayer = window.dataLayer || [];
           window.gtag = function () { window.dataLayer.push(arguments); };
           gtag('js', new Date());

@@ -6,7 +6,7 @@ interface OurClassesProps {
   onBookClick: (tag: ModalTag) => void
 }
 
-export function OurClasses({ onBookClick: _onBookClick }: OurClassesProps) {
+export function OurClasses({ onBookClick }: OurClassesProps) {
   return (
     <section id="our-classes" aria-labelledby="classes-heading" className="relative grid-lines">
       {/* Header — constrained */}
@@ -28,8 +28,15 @@ export function OurClasses({ onBookClick: _onBookClick }: OurClassesProps) {
           {programs.map((p) => (
             <article
               key={p.id}
-              className="group bg-white border-2 border-black flex flex-col"
+              className="group relative bg-white border-2 border-black flex flex-col"
             >
+              {/* Clarity (nov): a foto do card era tocada sem ação; o card inteiro abre o formulário */}
+              <button
+                type="button"
+                onClick={() => onBookClick(p.ctaTag === 'kids' || p.ctaTag === 'women' ? p.ctaTag : 'adults')}
+                aria-label={`${p.title}: Book Free Trial`}
+                className="absolute inset-0 z-10 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--color-accent)]"
+              />
               {/* Image */}
               <div className="relative h-[420px] overflow-hidden bg-neutral-200">
                 {p.image ? (
@@ -37,6 +44,9 @@ export function OurClasses({ onBookClick: _onBookClick }: OurClassesProps) {
                     src={p.image}
                     alt={p.title}
                     loading="lazy"
+                    decoding="async"
+                    width={800}
+                    height={1120}
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 will-change-transform group-hover:scale-105"
                   />
                 ) : (

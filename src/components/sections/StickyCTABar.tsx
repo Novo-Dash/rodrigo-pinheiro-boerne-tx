@@ -1,19 +1,31 @@
 import { useEffect, useState } from 'react'
+import { useBooking } from '@/nd'
 
 interface StickyCTABarProps {
   onBookClick: () => void
 }
 
 export function StickyCTABar({ onBookClick }: StickyCTABarProps) {
-  const [visible, setVisible] = useState(false)
+  const { isOpen } = useBooking()
+  const [pastHero, setPastHero] = useState(false)
+  const [atFooter, setAtFooter] = useState(false)
 
+  // Aparece quando o CTA do hero sai da tela; some com o rodapé na tela e com o formulário aberto.
   useEffect(() => {
-    function onScroll() { setVisible(window.scrollY > 600) }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    const hero = document.getElementById('hero-cta')
+    const footer = document.querySelector('footer')
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.target === hero) setPastHero(!e.isIntersecting && e.boundingClientRect.top < 0)
+        else setAtFooter(e.isIntersecting)
+      }
+    })
+    if (hero) io.observe(hero)
+    if (footer) io.observe(footer)
+    return () => io.disconnect()
   }, [])
 
-  if (!visible) return null
+  if (!pastHero || atFooter || isOpen) return null
 
   return (
     <div
