@@ -46,6 +46,18 @@
 
     <link rel="preconnect" href="https://www.clarity.ms" crossorigin />
     <!-- nd:tracking:start (Novo Dash kit; gerado de src/nd/client.ts, não editar à mão) -->
+    <script>
+      // GHL links carry the contact (full_name, email, phone): out of the URL before Pixel, GA4 and Clarity read it. The form takes it from nd_arrival.
+      (function () {
+        try {
+          var u = new URL(location.href), q = u.search;
+          if (!/[?&](full_name|email|phone)=/.test(q)) return sessionStorage.removeItem('nd_arrival');
+          sessionStorage.setItem('nd_arrival', q);
+          ['full_name', 'email', 'phone'].forEach(function (k) { u.searchParams.delete(k); });
+          history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+        } catch (e) { /* storage blocked: the URL stays as it came, so the form still prefills */ }
+      })();
+    </script>
     <script>window.__ND={"pixel":"1616564495915462","ga4":"G-3V2H57B80L","ads":"AW-16869042105","clarity":"ymwcqv3q1t"}</script>
     <script>
       (function (n) {

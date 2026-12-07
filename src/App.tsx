@@ -22,12 +22,13 @@ import {
   StickyCTABar,
 } from '@/components/sections'
 import { useModal } from '@/hooks/useModal'
+import type { ModalTag } from '@/hooks/useModal'
 
 function LandingPage() {
   const { open } = useModal()
 
   // Every CTA opens the Novo Dash booking modal (ViewContent fires inside it).
-  const handleBookClick = useCallback(() => open(), [open])
+  const handleBookClick = useCallback((tag?: ModalTag) => open(tag), [open])
 
   return (
     <div className="grain">

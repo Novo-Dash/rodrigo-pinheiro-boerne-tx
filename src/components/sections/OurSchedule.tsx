@@ -137,6 +137,10 @@ function SessionCard({
           Free trial
         </span>
       )}
+      {/* Clarity (dez): a grade é o mais tocado da página; o convite fica escrito em cada aula */}
+      <span className="mt-1.5 block text-[13px] font-semibold text-[var(--color-accent-dark)] underline decoration-1 underline-offset-2 group-hover:decoration-2">
+        Book this class
+      </span>
     </>
   )
 
@@ -153,7 +157,7 @@ function SessionCard({
       type="button"
       onClick={() => onBookClick(TRACK_TAG[session.track])}
       aria-label={`Book a free trial: ${session.title}${detail ? `, ${detail}` : ''}, ${DAY_LABELS[session.day].long} ${range}`}
-      className={`${skin} ${accent} cursor-pointer transition-[transform,box-shadow] duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0`}
+      className={`group ${skin} ${accent} cursor-pointer transition-[transform,box-shadow] duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0`}
     >
       {body}
     </button>
