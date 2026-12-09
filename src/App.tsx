@@ -23,6 +23,10 @@ import {
 } from '@/components/sections'
 import { useModal } from '@/hooks/useModal'
 import type { ModalTag } from '@/hooks/useModal'
+import { Button, SectionHeader } from '@/components/ui'
+// Natal 2026 (variation C, Doces): layer + the letter to Santa. Remove both to restore.
+import { NatalLayer } from '@/natal/NatalLayer'
+import { NatalLetter } from '@/natal/Letter'
 
 function LandingPage() {
   const { open } = useModal()
@@ -42,6 +46,28 @@ function LandingPage() {
         <HowToStart onBookClick={() => handleBookClick()} />
         <OurInstructors onBookClick={() => handleBookClick()} />
         <MoreOfUs />
+        <NatalLetter
+          variant="c"
+          academy="Relentless BJJ Squad"
+          city="Boerne"
+          className="relative grid-lines py-20 md:py-28"
+          innerClassName="mx-auto max-w-[1280px] px-6 md:px-10"
+          head={
+            <SectionHeader
+              id="letter-heading"
+              label="Letters to Santa"
+              title="Dear Santa, this year I want to start jiu-jitsu"
+              titleNode={<>Dear Santa, this year I want to start <span style={{ color: 'var(--color-accent)', whiteSpace: 'nowrap' }}>jiu-jitsu</span></>}
+              subtitle="Some wishes fit in a letter. This one fits on the mats in Boerne."
+              center
+            />
+          }
+          cta={
+            <Button onClick={() => handleBookClick()} size="lg">
+              Book my first free trial class
+            </Button>
+          }
+        />
         <FAQ />
         <Location />
       </main>
@@ -49,6 +75,13 @@ function LandingPage() {
       <Footer onBookClick={() => handleBookClick()} />
 
       <StickyCTABar onBookClick={() => handleBookClick()} />
+      <NatalLayer
+        variant="c"
+        header="header.fixed"
+        headerZ={40}
+        cta='button[class*="bg-[var(--color-accent)]"], .hero-cta'
+        dropdowns={['header > div.bg-white']}
+      />
     </div>
   )
 }
