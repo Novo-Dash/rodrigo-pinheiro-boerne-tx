@@ -42,6 +42,8 @@ export function OurClasses({ onBookClick }: OurClassesProps) {
                 {p.image ? (
                   <img
                     src={p.image}
+                    srcSet={`${p.image.replace('.webp', '-640.webp')} 640w, ${p.image} 800w`}
+                    sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, calc(100vw - 48px)"
                     alt={p.title}
                     loading="lazy"
                     decoding="async"

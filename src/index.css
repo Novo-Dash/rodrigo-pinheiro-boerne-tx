@@ -387,3 +387,11 @@ h1, h2, h3, h4, h5, h6 {
   --nd-button-radius: 0;
   --nd-dialog-radius: var(--radius-modal);
 }
+
+/* ─── Desempenho (dez 2) ────────────────────────────────────────── */
+/* Seções abaixo do hero só calculam estilo e layout perto da tela (menos trabalho no carregamento do celular).
+   "auto" guarda a altura real depois da primeira vez; a ancoragem de rolagem segura os saltos dos links do menu. */
+main > section:not(#main-content), footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}

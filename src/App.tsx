@@ -1,6 +1,5 @@
 import { useCallback } from 'react'
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { BookingProvider, BookPage } from '@/nd'
 
 /* Back to School campaign — a route here, not a second repo/Vercel project.
@@ -24,7 +23,7 @@ import {
 import { useModal } from '@/hooks/useModal'
 import type { ModalTag } from '@/hooks/useModal'
 
-function LandingPage() {
+export function LandingPage() {
   const { open } = useModal()
 
   // Every CTA opens the Novo Dash booking modal (ViewContent fires inside it).
@@ -53,36 +52,15 @@ function LandingPage() {
   )
 }
 
+// Desempenho (dez 2): sem react-router (~70 KB). Nenhuma página navega por dentro do app, então o caminho da URL basta.
 export default function App() {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/'
+  if (path === '/book') return <BookPage />
+  if (path === '/back-to-school') return <Suspense fallback={null}><BackToSchoolPage /></Suspense>
+  if (path === '/back-to-school/book') return <Suspense fallback={null}><BtsBookPage /></Suspense>
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <BookingProvider>
-              <LandingPage />
-            </BookingProvider>
-          }
-        />
-        <Route path="/book" element={<BookPage />} />
-        <Route
-          path="/back-to-school"
-          element={
-            <Suspense fallback={null}>
-              <BackToSchoolPage />
-            </Suspense>
-          }
-        />
-        <Route
-          path="/back-to-school/book"
-          element={
-            <Suspense fallback={null}>
-              <BtsBookPage />
-            </Suspense>
-          }
-        />
-      </Routes>
-    </BrowserRouter>
+    <BookingProvider>
+      <LandingPage />
+    </BookingProvider>
   )
 }
