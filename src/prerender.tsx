@@ -1,7 +1,19 @@
-// Desempenho (dez 2): o build grava o HTML da página principal no index.html, então o título do hero
-// aparece antes do JavaScript (o LCP deixa de esperar o bundle). O React monta por cima no navegador.
+// Desempenho (dez 2): o build grava no index.html o topo da página (menu + hero, igual ao LandingPage em App.tsx),
+// então o título do hero aparece antes do JavaScript. O resto da página e os cliques chegam quando o React monta.
 import { renderToString } from 'react-dom/server'
 import { BookingProvider } from '@/nd'
-import { LandingPage } from './App'
+import { Navbar } from '@/components/layout/Navbar'
+import { Hero } from '@/components/sections'
 
-export const render = () => renderToString(<BookingProvider><LandingPage /></BookingProvider>)
+const noop = () => {}
+
+export const render = () => renderToString(
+  <BookingProvider>
+    <div className="grain">
+      <Navbar onBookClick={noop} />
+      <main>
+        <Hero onBookClick={noop} />
+      </main>
+    </div>
+  </BookingProvider>,
+)

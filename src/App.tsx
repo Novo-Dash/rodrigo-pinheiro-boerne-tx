@@ -23,7 +23,7 @@ import {
 import { useModal } from '@/hooks/useModal'
 import type { ModalTag } from '@/hooks/useModal'
 
-export function LandingPage() {
+function LandingPage() {
   const { open } = useModal()
 
   // Every CTA opens the Novo Dash booking modal (ViewContent fires inside it).
