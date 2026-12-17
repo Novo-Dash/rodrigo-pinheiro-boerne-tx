@@ -2,14 +2,14 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), tailwindcss()],
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
+        // no build de prerender o React é externo e não entra em chunk
+        manualChunks: isSsrBuild ? undefined : {
           vendor: ['react', 'react-dom'],
-          gsap: ['gsap'],
         },
       },
     },
@@ -18,4 +18,4 @@ export default defineConfig({
   resolve: {
     alias: { '@': '/src' },
   },
-})
+}))

@@ -11,17 +11,17 @@
       content="Train Brazilian Jiu-Jitsu in Boerne, TX with World Champion coaches Riba and Nathiely. Kids, beginners, advanced, and women's classes. Your first class is free."
     />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://rpbjjboerne.com/" />
+    <link rel="canonical" href="https://www.relentlessbjjsquad.com/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://rpbjjboerne.com/" />
+    <meta property="og:url" content="https://www.relentlessbjjsquad.com/" />
     <meta property="og:title" content="Relentless BJJ Squad | World Champion Coaches" />
     <meta
       property="og:description"
       content="Brazilian Jiu-Jitsu for all ages in Boerne, TX. Led by World Champions Riba and Nathi. First class free."
     />
-    <meta property="og:image" content="https://rpbjjboerne.com/og-image.jpg" />
+    <meta property="og:image" content="https://www.relentlessbjjsquad.com/og-image.jpg" />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter Card -->
@@ -47,13 +47,20 @@
     <link rel="preconnect" href="https://www.clarity.ms" crossorigin />
     <!-- nd:tracking:start (Novo Dash kit; gerado de src/nd/client.ts, não editar à mão) -->
     <script>
-      // GHL links carry the contact (full_name, email, phone): out of the URL before Pixel, GA4 and Clarity read it. The form takes it from nd_arrival.
+      // GHL links carry the contact: out of the URL before Pixel, GA4 and Clarity read it. The form takes it from nd_arrival.
+      // F = PREFILL in src/nd/attribution.ts (e2e.cjs fails when they differ). A reload or back/forward keeps the arrival; a new navigation drops it.
       (function () {
         try {
+          var F = ['full_name', 'email', 'phone'];
           var u = new URL(location.href), q = u.search;
-          if (!/[?&](full_name|email|phone)=/.test(q)) return sessionStorage.removeItem('nd_arrival');
+          if (!F.some(function (k) { return u.searchParams.has(k); })) {
+            var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+            var again = nav ? nav.type === 'reload' || nav.type === 'back_forward' : !!(performance.navigation && performance.navigation.type);
+            if (!again) sessionStorage.removeItem('nd_arrival');
+            return;
+          }
           sessionStorage.setItem('nd_arrival', q);
-          ['full_name', 'email', 'phone'].forEach(function (k) { u.searchParams.delete(k); });
+          F.forEach(function (k) { u.searchParams.delete(k); });
           history.replaceState(history.state, '', u.pathname + u.search + u.hash);
         } catch (e) { /* storage blocked: the URL stays as it came, so the form still prefills */ }
       })();
@@ -107,7 +114,7 @@
       "@type": ["SportsClub", "LocalBusiness"],
       "name": "Relentless BJJ Squad",
       "description": "Brazilian Jiu-Jitsu academy in Boerne, TX. Classes for kids and adults of all levels, led by World Champion coaches.",
-      "url": "https://rpbjjboerne.com",
+      "url": "https://www.relentlessbjjsquad.com",
       "telephone": "+18308160484",
       "email": "ribabjj@gmail.com",
       "address": {

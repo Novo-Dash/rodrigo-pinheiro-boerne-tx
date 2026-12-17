@@ -1,5 +1,4 @@
 import { useRef, useState, useEffect, useCallback } from 'react'
-import gsap from 'gsap'
 import { testimonials } from '@/data/testimonials'
 
 interface Props {
@@ -14,9 +13,7 @@ const ROTATE_Y     = -38
 
 export function Testimonials({ onBookClick }: Props) {
   const [active, setActive] = useState(0)
-  const cardRefs            = useRef<(HTMLDivElement | null)[]>([])
   const autoRef             = useRef<ReturnType<typeof setInterval> | null>(null)
-  const hasMounted          = useRef(false)
   const isDragging          = useRef(false)
   const dragStartX          = useRef(0)
   const total               = testimonials.length
@@ -35,31 +32,16 @@ export function Testimonials({ onBookClick }: Props) {
     return () => { if (autoRef.current) clearInterval(autoRef.current) }
   }, [resetAuto])
 
-  useEffect(() => {
-    const animate = hasMounted.current
-
-    cardRefs.current.forEach((card, i) => {
-      if (!card) return
-      const offset = i - active
-      const abs    = Math.abs(offset)
-      const props  = {
-        x:       offset * CARD_SPACING,
-        rotateY: offset * ROTATE_Y,
-        rotateZ: offset === 0 ? 0 : TILTS[i % TILTS.length],
-        scale:   abs === 0 ? 1 : 1 - abs * 0.09,
-        opacity: abs === 0 ? 1 : abs === 1 ? 0.75 : abs === 2 ? 0.45 : 0,
-        zIndex:  10 - abs,
-      }
-
-      if (animate) {
-        gsap.to(card, { ...props, duration: 0.6, ease: 'power3.out' })
-      } else {
-        gsap.set(card, props)
-      }
-    })
-
-    hasMounted.current = true
-  }, [active])
+  // Desempenho (dez 2): a posição de cada cartão sai direto no style e a transição é CSS (antes era GSAP, 70 KB a menos no carregamento)
+  function cardStyle(i: number): React.CSSProperties {
+    const offset = i - active
+    const abs    = Math.abs(offset)
+    return {
+      transform: `translateX(${offset * CARD_SPACING}px) rotate(${offset === 0 ? 0 : TILTS[i % TILTS.length]}deg) rotateY(${offset * ROTATE_Y}deg) scale(${abs === 0 ? 1 : 1 - abs * 0.09})`,
+      opacity:   abs === 0 ? 1 : abs === 1 ? 0.75 : abs === 2 ? 0.45 : 0,
+      zIndex:    10 - abs,
+    }
+  }
 
   function onPointerDown(e: React.PointerEvent) {
     isDragging.current = true
@@ -118,7 +100,6 @@ export function Testimonials({ onBookClick }: Props) {
             {testimonials.map((t, i) => (
               <div
                 key={t.id}
-                ref={el => { cardRefs.current[i] = el }}
                 onClick={() => { if (i !== active) { resetAuto(); go(i) } }}
                 style={{
                   position:        'absolute',
@@ -126,8 +107,9 @@ export function Testimonials({ onBookClick }: Props) {
                   transformOrigin: 'center center',
                   willChange:      'transform, opacity',
                   cursor:          i !== active ? 'pointer' : 'default',
+                  ...cardStyle(i),
                 }}
-                className="rounded-[var(--radius-card)] border border-[var(--color-border-light)] bg-[var(--color-surface)] p-7 shadow-[var(--shadow-md)]"
+                className="transition-[transform,opacity] duration-[600ms] ease-[cubic-bezier(0.215,0.61,0.355,1)] motion-reduce:transition-none rounded-[var(--radius-card)] border border-[var(--color-border-light)] bg-[var(--color-surface)] p-7 shadow-[var(--shadow-md)]"
               >
                 {/* Stars */}
                 <div className="mb-4 flex gap-0.5" aria-label="5 stars" role="img">

@@ -15,7 +15,8 @@ export function Hero({ onBookClick, className }: HeroProps) {
     const video = videoRef.current
     if (!video) return
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
-    if (saveData || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // dez 2: no celular o hero fica só com o pôster (o vídeo pesava no Speed Index); no desktop segue igual
+    if (saveData || window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 767px)').matches) return
     let io: IntersectionObserver | undefined
     const start = () => {
       io = new IntersectionObserver(([e]) => {

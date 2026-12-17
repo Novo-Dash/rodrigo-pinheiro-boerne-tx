@@ -80,7 +80,7 @@ export function Location() {
 
           <div data-reveal className="border border-[var(--color-line)]">
             <iframe
-              title="Map showing RPBJJ Boerne at 28255 Frontage Rd Suite 103, Boerne, TX"
+              title="Map showing Relentless BJJ Squad at 28255 Frontage Rd Suite 103, Boerne, TX"
               src={`https://www.google.com/maps?q=${ACADEMY.mapEmbedQuery}&output=embed`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
