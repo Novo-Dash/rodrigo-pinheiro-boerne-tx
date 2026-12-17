@@ -68,7 +68,7 @@ export function Hero({ onBookClick }: Props) {
           src="/bts-hero.webp"
           width={2000}
           height={1116}
-          alt="Kids and teens of the RPBJJ Boerne children's program together on the academy mats"
+          alt="Kids and teens of the Relentless BJJ Squad children's program together on the academy mats"
           fetchPriority="high"
           data-parallax="0.06"
           /* The band is 3:1 and the photo is 1.79:1, so only about 60% of its

@@ -1,4 +1,4 @@
-import { FacebookLogo, InstagramLogo } from '@phosphor-icons/react'
+import { InstagramLogo } from '@phosphor-icons/react'
 import { Button } from '@/back-to-school/components/ui/Button'
 import { Backdrop } from '@/back-to-school/components/ui/Backdrop'
 import { Sunburst } from '@/back-to-school/components/ui/Ornaments'
@@ -70,19 +70,10 @@ export function Footer({ onBookClick }: Props) {
                 href={ACADEMY.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="RPBJJ Boerne on Instagram"
+                aria-label="Relentless BJJ Squad on Instagram"
                 className="grid h-11 w-11 place-items-center border border-white/25 transition-colors hover:border-[var(--color-orange)] hover:bg-[var(--color-orange)] hover:text-[var(--color-ink)]"
               >
                 <InstagramLogo size={20} weight="regular" aria-hidden="true" />
-              </a>
-              <a
-                href={ACADEMY.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="RPBJJ Boerne on Facebook"
-                className="grid h-11 w-11 place-items-center border border-white/25 transition-colors hover:border-[var(--color-orange)] hover:bg-[var(--color-orange)] hover:text-[var(--color-ink)]"
-              >
-                <FacebookLogo size={20} weight="regular" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -90,7 +81,7 @@ export function Footer({ onBookClick }: Props) {
 
         <div className="mt-16 flex flex-col gap-3 border-t border-white/15 pt-7 text-[0.8125rem] text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 All rights reserved.</p>
-          <p>By <a href="https://lp.novodash.com/site?utm_source=rodrigo-pinheiro-boerne-tx&utm_medium=referral&utm_campaign=lp-footer" target="_blank" rel="noopener" className="transition-colors hover:text-white">Novo Dash</a></p>
+          <p>By <a href="https://lp.novodash.com/site?utm_source=relentless-bjj-squad&utm_medium=referral&utm_campaign=lp-footer" target="_blank" rel="noopener" className="transition-colors hover:text-white">Novo Dash</a></p>
         </div>
       </div>
     </footer>

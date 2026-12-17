@@ -27,7 +27,7 @@ export function Coaches() {
                 src="/lutadores.webp"
                 width={629}
                 height={629}
-                alt="Manuel Ribamar and Nathiely De Jesus, head coaches at RPBJJ Boerne"
+                alt="Manuel Ribamar and Nathiely De Jesus, head coaches at Relentless BJJ Squad"
                 loading="lazy"
                 data-parallax="0.05"
                 className="parallax-media h-full w-full object-cover"

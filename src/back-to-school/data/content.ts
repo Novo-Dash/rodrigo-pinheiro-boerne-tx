@@ -12,8 +12,8 @@
  */
 
 export const ACADEMY = {
-  name: 'RPBJJ Boerne',
-  legalName: 'Rodrigo Pinheiro BJJ Boerne',
+  name: 'Relentless BJJ Squad',
+  legalName: 'Relentless BJJ Squad',
   street: '28255 Frontage Rd Suite 103',
   city: 'Boerne, TX 78006',
   phone: '+1 (830) 816-0484',
@@ -22,8 +22,7 @@ export const ACADEMY = {
   mapsUrl: 'https://maps.app.goo.gl/Z4EffdTNcPicS2sK8',
   mapEmbedQuery: '28255+Frontage+Rd+Suite+103,+Boerne,+TX+78006',
   instagram: 'https://www.instagram.com/relentlessbjjsquad/',
-  facebook: 'https://www.facebook.com/RPBJJBoerneTX/',
-  mainSite: 'https://rpbjjboerne.com/',
+  mainSite: 'https://www.relentlessbjjsquad.com/',
 } as const
 
 /** Booking modal and /back-to-school/book panel: the campaign's own texts,
@@ -60,7 +59,7 @@ export const MARQUEE = [
 export const HERO = {
   headline: 'This school year, give your child confidence that goes beyond the classroom.',
   body:
-    'Children grow the most when they develop both body and character. RPBJJ Boerne Back to School is the perfect opportunity for your child to develop lifelong values.',
+    'Children grow the most when they develop both body and character. Relentless BJJ Squad Back to School is the perfect opportunity for your child to develop lifelong values.',
 } as const
 
 export const WHY = {
@@ -77,7 +76,7 @@ export const WHY = {
 } as const
 
 export const STUDENTS = {
-  headline: 'What some of RPBJJ Boerne students are saying:',
+  headline: 'What some of Relentless BJJ Squad students are saying:',
 } as const
 
 export const HOW = {
@@ -105,12 +104,12 @@ export const FIT = {
 } as const
 
 export const INSIDE = {
-  headline: 'Inside RPBJJ Boerne',
+  headline: 'Inside Relentless BJJ Squad',
 } as const
 
 export const FAQ_ITEMS = [
   {
-    q: 'What is RPBJJ Boerne Back to School?',
+    q: 'What is Relentless BJJ Squad Back to School?',
     a: 'Our Back to School program is the perfect opportunity for families to introduce their children to Brazilian Jiu-Jitsu with a free trial class and experience its benefits firsthand.',
   },
   {
@@ -140,7 +139,7 @@ export const FAQ_ITEMS = [
 ] as const
 
 export const FOOTER_COPY =
-  'RPBJJ Boerne Back to School is the perfect opportunity to help your child start the new school year with more confidence. Click any button on this page to book a free trial class and experience the benefits of Brazilian Jiu-Jitsu firsthand.'
+  'Relentless BJJ Squad Back to School is the perfect opportunity to help your child start the new school year with more confidence. Click any button on this page to book a free trial class and experience the benefits of Brazilian Jiu-Jitsu firsthand.'
 
 /** The academy's own bios, from rpbjjboerne.com. */
 export const COACHES = {
@@ -157,7 +156,7 @@ export const REVIEWS = [
   {
     name: 'Chance LeStourgeon',
     when: '9 months ago',
-    text: 'If you are looking for top-level, international-standard jiu-jitsu, RPBJJ Boerne is the right place. The instructors are incredible and very experienced. If you have children, this is the best academy to bring them to.',
+    text: 'If you are looking for top-level, international-standard jiu-jitsu, Relentless BJJ Squad is the right place. The instructors are incredible and very experienced. If you have children, this is the best academy to bring them to.',
   },
   {
     name: 'Tim Prestidge',
@@ -178,10 +177,10 @@ export const REVIEWS = [
 
 export const GALLERY = [
   /* The four 800x1120 shots the academy shot properly, in the big cells. */
-  { src: '/kids.webp', w: 800, h: 1120, big: true, alt: 'The kids class of RPBJJ Boerne together on the mats' },
+  { src: '/kids.webp', w: 800, h: 1120, big: true, alt: 'The kids class of Relentless BJJ Squad together on the mats' },
   { src: '/Beginners.webp', w: 800, h: 1120, big: true, alt: 'Beginners drilling a technique during class' },
   { src: '/Women.webp', w: 800, h: 1120, big: true, alt: "Students in the women's class working a position" },
-  { src: '/Advanced.webp', w: 800, h: 1120, big: true, alt: 'Two RPBJJ Boerne athletes with their competition medals' },
+  { src: '/Advanced.webp', w: 800, h: 1120, big: true, alt: 'Two Relentless BJJ Squad athletes with their competition medals' },
   /* The academy only ever supplied these at 328x240, so they live in the small
      cells, where they are never displayed above their native size. */
   { src: '/galeria/7.webp', w: 328, h: 240, big: false, alt: 'Open training on the mats at the academy' },
