@@ -104,6 +104,10 @@ export function Hero({ onBookClick, className }: HeroProps) {
             Led by World Champion coaches, Relentless BJJ Squad has created a welcoming space for all ages and fitness levels where everyone can start with confidence. Improvement on and off the mats is seen within weeks.
           </p>
 
+          <p className="-mb-3 text-sm font-semibold text-white md:text-base">
+            Kids classes for ages 4 to 13. First class free.
+          </p>
+
           <div id="hero-cta" className="flex flex-wrap justify-center gap-3">
             <button type="button" onClick={onBookClick} className="hero-cta">
               <span className="hero-cta__layer hero-cta__layer--back" aria-hidden="true" />
