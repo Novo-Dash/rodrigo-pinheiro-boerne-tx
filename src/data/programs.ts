@@ -4,7 +4,7 @@ export const programs: Program[] = [
   {
     id: 'kids',
     title: 'Kids',
-    tag: 'Ages 4–15',
+    tag: 'Ages 4–13',
     description:
       'Engaging classes designed to be both fun and meaningful. Focused on building lifelong values like discipline, respect, confidence, and emotional control. Students stay active and healthy.',
     bullets: [
@@ -66,7 +66,7 @@ export const programs: Program[] = [
       'Supportive community',
     ],
     schedule: 'Tue & Thu',
-    time: '10:00 – 11:00 AM',
+    time: '6:00 PM',
     ctaTag: 'women',
   },
 ]
